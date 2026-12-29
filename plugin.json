@@ -1,0 +1,47 @@
+{
+  "name": "DMU Streaming Master",
+  "manufacturer": "Digital Music Ukraine",
+  "version": "0.1.1",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "DmuM",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Mastering",
+  "shortName": "DMU Stream",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Style"
+    },
+    {
+      "parameter": 2,
+      "label": "Platform"
+    },
+    {
+      "parameter": 9,
+      "label": "Loudness"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 3,
+      "label": "Amount"
+    },
+    {
+      "parameter": 5,
+      "label": "Density"
+    },
+    {
+      "parameter": 6,
+      "label": "Warmth"
+    }
+  ],
+  "file32": "VST/dmu-streaming-master-arm32.so",
+  "file64": "VST/dmu-streaming-master-arm64.so",
+  "description": "One-screen mastering: pick a style and a platform, measure the track once, get the right loudness and true peak.",
+  "author": "Digital Music Ukraine",
+  "url": "https://github.com/vladimirkorbut-creator/dmu-streaming-master",
+  "license": "MIT"
+}

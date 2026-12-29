@@ -1,0 +1,163 @@
+{
+ "kit": {
+  "theme": "violet",
+  "accent": "ffc04bf0"
+ },
+ "qlinkGroups": "columns",
+ "style": {
+  "background": "ff151824",
+  "muted": "ffa9b0c4"
+ },
+ "pages": [
+  {
+   "name": "MASTER",
+   "background": "page1.png",
+   "controls": [
+    {
+     "param": "Platform",
+     "widget": "knob",
+     "polarity": "unipolar",
+     "overlay": "menu"
+    },
+    {
+     "param": "Amount",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Low",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Compare",
+     "widget": "switch"
+    },
+    {
+     "param": "Style",
+     "widget": "knob",
+     "polarity": "unipolar",
+     "overlay": "menu"
+    },
+    {
+     "param": "Density",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Air",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "LUFS Total",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Track",
+     "widget": "switch"
+    },
+    {
+     "param": "Warmth",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Width",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "True Peak",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Measure",
+     "widget": "switch"
+    },
+    {
+     "param": "Loudness",
+     "widget": "knob",
+     "polarity": "bipolar"
+    },
+    {
+     "param": "Vocal",
+     "widget": "knob",
+     "polarity": "bipolar",
+     "visibleWhen": {
+      "param": "Track",
+      "choice": "Vocal"
+     }
+    },
+    "empty"
+   ]
+  },
+  {
+   "name": "PRESETS",
+   "background": "page2.png",
+   "art": [
+    {
+     "image": "logo_s.png",
+     "x": 363,
+     "y": 500,
+     "w": 238,
+     "h": 103
+    }
+   ],
+   "controls": [
+    {
+     "param": "Tone Match",
+     "widget": "switch"
+    },
+    {
+     "param": "Target",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Reset",
+     "widget": "switch"
+    },
+    {
+     "param": "Source LUFS",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Position",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Letter",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "Output",
+     "widget": "knob",
+     "polarity": "unipolar"
+    },
+    {
+     "param": "LUFS Short",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    "empty",
+    "empty",
+    {
+     "param": "Limiting",
+     "widget": "fader",
+     "polarity": "unipolar"
+    },
+    "empty",
+    "empty",
+    "empty"
+   ]
+  }
+ ]
+}
