@@ -2,6 +2,8 @@
 
 ![DMU Streaming Master](docs/screenshots/cover.png)
 
+**Support us:** the plugin is free. If you like it, listen to our music and follow Digital Music Ukraine: [Spotify](https://open.spotify.com/artist/4slVmVR0ef8d6pACL3XMCn) | [Apple Music](https://music.apple.com/ua/artist/digital-music-ukraine/1896295183) | [YouTube](https://www.youtube.com/channel/UCzefhtkGj8Y2st0m5jUeDbw)
+
 One-screen mastering effect for standalone Akai MPC, by **Digital Music Ukraine**. Pick a platform and a style, measure the loudest part of the track once, and get a streaming-ready master: right loudness, controlled peaks, tone matched to the style.
 
 [Інструкція українською](docs/INSTRUKTSIIA.uk.md)
