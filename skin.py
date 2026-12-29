@@ -37,10 +37,10 @@ def button(w, h, cap, c, soft=False):
 def art():
     page([("SELECT", VIOLET), ("CHARACTER", VIOLET), ("TONE", CYAN), ("CONTROL", GREEN)], (45, 196)).save(A / "page1.png")
     im = page([("SETUP", VIOLET), ("LEVELS", GREEN), ("MY PRESETS", CYAN), None], ()); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((674, 54, 1250, 122), 12, fill=(24, 52, 70), outline=rgb(CYAN), width=2); d.text((162, 311), "All knobs back to the style", font=font(20, "Regular"), fill=(169, 176, 196), anchor="mm"); im.save(A / "page2.png")
-    for n, w, h, cap, c in [("save", 276, 76, "SAVE", GREEN), ("load", 276, 76, "LOAD", CYAN), ("reset", 276, 84, "RESET KNOBS", None), ("quick", 256, 62, "SAVE PRESET", GREEN)]: button(w, h, cap, c).save(A / f"btn_{n}.png")
+    d.text((162, 311), "All knobs back to the style", font=font(20, "Regular"), fill=(169, 176, 196), anchor="mm"); im.save(A / "page2.png")
+    for n, w, h, cap, c in [("save", 184, 76, "SAVE", GREEN), ("load", 184, 76, "LOAD", CYAN), ("delete", 184, 76, "DELETE", None), ("reset", 276, 84, "RESET KNOBS", None), ("quick", 256, 62, "SAVE PRESET", GREEN)]: button(w, h, cap, c).save(A / f"btn_{n}.png")
     lg = Image.open(A / "logo.png").convert("RGBA"); lg.resize((238, 103), Image.LANCZOS).save(A / "logo_s.png")
-    button(288, 88, "", None).save(A / "slot_off.png"); button(288, 88, "", CYAN, True).save(A / "slot_on.png")
+    button(288, 92, "", None).save(A / "slot_off.png"); button(288, 92, "", CYAN, True).save(A / "slot_on.png")
 def cool(p):                                                                          # neutral greys -> blue greys
     im = Image.open(p).convert("RGBA"); a = np.array(im).astype(np.float32); g = a[..., :3]; m = (g.max(-1) - g.min(-1) < 12)[..., None]
     a[..., :3] = np.where(m, np.clip(g * np.array([.96, 1.03, 1.28]), 0, 255), g); Image.fromarray(a.astype(np.uint8)).save(p)
@@ -54,7 +54,7 @@ def dump(o): return json.dumps(o, indent=1).replace("\\u0001", "")
 def patch():
     import make_ui_kit as K
     src = next(p for p in (H / "build").glob("*/Plugin Skins")); out = H / "skins"; shutil.rmtree(out, ignore_errors=True); shutil.copytree(src, out)
-    for n in ("page1.png", "page2.png", "logo_s.png", "slot_on.png", "slot_off.png", "btn_save.png", "btn_load.png", "btn_quick.png", "btn_reset.png"): shutil.copy(A / n, out)
+    for n in ("page1.png", "page2.png", "logo_s.png", "slot_on.png", "slot_off.png", "btn_save.png", "btn_load.png", "btn_delete.png", "btn_quick.png", "btn_reset.png"): shutil.copy(A / n, out)
     for g, (c, _) in KNOBS.items():
         t = H / "build" / ("kit-" + g); only = ["knob_uni", "knob_bi"]
         K.render_kit(str(t), "violet", accent=c, only=only, quiet=True)
@@ -119,17 +119,17 @@ def patch():
     pr = lambda i: [("Data", f"Parameter {i}")]
     def lab(n, i, b, sz, c=TEXT, j="left", w="SemiBold"): return ent(n, "Label", G.label_data("Value", c, sz, j, weight=w), b, "No", "Show", "Always", pr(i))
     def push(n, i, b): return ent(n, "Button", G.button_data(f"btn_{n}.png", f"btn_{n}.png", 1, 1), b, "No", "Show", "Always", pr(i))
-    SLOT, SAVE, LOAD, NAME, MSG, QUICK, LIST = 23, 24, 25, 29, 30, 31, 32
+    SLOT, SAVE, LOAD, DELETE, MSG, QUICK, LIST = 23, 24, 25, 26, 30, 31, (32, 33, 34, 35, 27, 28, 29, 42)
     have = {r["key"] for r in pd["replacementStrings"]}
-    for i, v in [(SLOT, [str(k + 1) for k in range(4)])] + [(i, ["Off", "On"]) for i in (SAVE, LOAD, QUICK, 19)]:
+    for i, v in [(SLOT, [str(k + 1) for k in range(8)])] + [(i, ["Off", "On"]) for i in (SAVE, LOAD, DELETE, QUICK, 19)]:
         if f"Parameter {i}" not in have: pd["replacementStrings"].append({"key": f"Parameter {i}", "value": v})
     cs = pd["tabs"][0]["componentDefinition"]["componentsData"]
     cs += [push("quick", QUICK, "994 500 256 62"), lab("message", MSG, "1000 568 256 36", 22.0, "ffffd23c")]
     cs = pd["tabs"][1]["componentDefinition"]["componentsData"]; cs[:] = [c for c in cs if c["componentData"]["name"] != "Reset"]
-    cs += [push("reset", 19, "24 204 276 84"), lab("name", NAME, "692 70 540 48", 33.0), lab("message", MSG, "680 138 560 38", 25.0, "ffffd23c"), push("save", SAVE, "668 322 276 76"), push("load", LOAD, "978 322 276 76")]
-    for k in range(4):
-        x, y = 668 + 298 * (k % 2), 414 + 98 * (k // 2); b = f"{x} {y} 288 88"
-        cs += [ent(f"slot {k}", "Button", G.button_data("slot_on.png", "slot_off.png", k, 4), b, "No", "Show", "Always", pr(SLOT)), lab(f"slot name {k}", LIST + k, f"{x + 14} {y + 29} 266 40", 24.0), load(G.dump_json(G.hit_button(f"slot tap {k}", k, 4, b, pr(SLOT))))]
+    cs += [push("reset", 19, "24 204 276 84"), push("load", LOAD, "668 56 184 76"), push("save", SAVE, "869 56 184 76"), push("delete", DELETE, "1070 56 184 76"), lab("message", MSG, "680 144 560 38", 25.0, "ffffd23c")]
+    for k in range(8):
+        x, y = 668 + 298 * (k % 2), 194 + 104 * (k // 2); b = f"{x} {y} 288 92"
+        cs += [ent(f"slot {k}", "Button", G.button_data("slot_on.png", "slot_off.png", k, 8), b, "No", "Show", "Always", pr(SLOT)), lab(f"slot name {k}", LIST[k], f"{x + 14} {y + 31} 266 40", 24.0), load(G.dump_json(G.hit_button(f"slot tap {k}", k, 8, b, pr(SLOT))))]
     # Pick-lists drawn by the skin: the MPC's own menu opens empty for plugins, so nothing may open it.
     def strip_menu(o):
         if isinstance(o, dict):

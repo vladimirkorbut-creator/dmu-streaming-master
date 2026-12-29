@@ -127,16 +127,8 @@
      "widget": "fader",
      "polarity": "unipolar"
     },
-    {
-     "param": "Position",
-     "widget": "knob",
-     "polarity": "unipolar"
-    },
-    {
-     "param": "Letter",
-     "widget": "knob",
-     "polarity": "unipolar"
-    },
+    "empty",
+    "empty",
     {
      "param": "Output",
      "widget": "knob",

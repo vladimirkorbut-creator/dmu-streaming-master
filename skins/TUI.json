@@ -2368,7 +2368,11 @@
      "1",
      "2",
      "3",
-     "4"
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
     ]
    },
    {
@@ -2380,6 +2384,13 @@
    },
    {
     "key": "Parameter 25",
+    "value": [
+     "Off",
+     "On"
+    ]
+   },
+   {
+    "key": "Parameter 26",
     "value": [
      "Off",
      "On"
@@ -5681,64 +5692,6 @@
        "version": 2,
        "componentData": {
         "version": 1,
-        "name": "Position",
-        "type": "knobUni",
-        "data": {
-         "version": 1,
-         "handleName": "Data"
-        }
-       },
-       "handle remapping": {
-        "version": 1,
-        "map": [
-         {
-          "key": "Data",
-          "value": "Parameter 27"
-         }
-        ]
-       },
-       "bounds": {
-        "version": 1,
-        "acceptsHWFocus": "Yes",
-        "showWhenDataModelInvalid": "Hide",
-        "whenVisible": "Always",
-        "boundsType": "Absolute",
-        "bounds": "663 196 278 107"
-       }
-      },
-      {
-       "version": 2,
-       "componentData": {
-        "version": 1,
-        "name": "Letter",
-        "type": "knobUni",
-        "data": {
-         "version": 1,
-         "handleName": "Data"
-        }
-       },
-       "handle remapping": {
-        "version": 1,
-        "map": [
-         {
-          "key": "Data",
-          "value": "Parameter 28"
-         }
-        ]
-       },
-       "bounds": {
-        "version": 1,
-        "acceptsHWFocus": "Yes",
-        "showWhenDataModelInvalid": "Hide",
-        "whenVisible": "Always",
-        "boundsType": "Absolute",
-        "bounds": "983 196 278 107"
-       }
-      },
-      {
-       "version": 2,
-       "componentData": {
-        "version": 1,
         "name": "Output",
         "type": "level knobUni",
         "data": {
@@ -5926,24 +5879,16 @@
        "version": 2,
        "componentData": {
         "version": 1,
-        "name": "name",
-        "type": "Label",
+        "name": "load",
+        "type": "Button",
         "data": {
-         "version": 1,
-         "textStyle": {
-          "version": 1,
-          "font": {
-           "version": 1,
-           "name": "Titillium Web",
-           "style": "SemiBold",
-           "height": 33.0
-          },
-          "colour": "fff2f4fa",
-          "justification": "left",
-          "case": "Original"
-         },
-         "type": "Value",
-         "handleName": "Data"
+         "version": 2,
+         "onImage": "btn_load.png",
+         "offImage": "btn_load.png",
+         "buttonId": 1,
+         "numButtonsInGroup": 1,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
         }
        },
        "handle remapping": {
@@ -5951,7 +5896,7 @@
         "map": [
          {
           "key": "Data",
-          "value": "Parameter 29"
+          "value": "Parameter 25"
          }
         ]
        },
@@ -5961,7 +5906,75 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "692 70 540 48"
+        "bounds": "668 56 184 76"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "save",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "btn_save.png",
+         "offImage": "btn_save.png",
+         "buttonId": 1,
+         "numButtonsInGroup": 1,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 24"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "869 56 184 76"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "delete",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "btn_delete.png",
+         "offImage": "btn_delete.png",
+         "buttonId": 1,
+         "numButtonsInGroup": 1,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 26"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "1070 56 184 76"
        }
       },
       {
@@ -6003,75 +6016,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "680 138 560 38"
-       }
-      },
-      {
-       "version": 2,
-       "componentData": {
-        "version": 1,
-        "name": "save",
-        "type": "Button",
-        "data": {
-         "version": 2,
-         "onImage": "btn_save.png",
-         "offImage": "btn_save.png",
-         "buttonId": 1,
-         "numButtonsInGroup": 1,
-         "handleName": "Data",
-         "gestureBehaviour": "Instant"
-        }
-       },
-       "handle remapping": {
-        "version": 1,
-        "map": [
-         {
-          "key": "Data",
-          "value": "Parameter 24"
-         }
-        ]
-       },
-       "bounds": {
-        "version": 1,
-        "acceptsHWFocus": "No",
-        "showWhenDataModelInvalid": "Show",
-        "whenVisible": "Always",
-        "boundsType": "Absolute",
-        "bounds": "668 322 276 76"
-       }
-      },
-      {
-       "version": 2,
-       "componentData": {
-        "version": 1,
-        "name": "load",
-        "type": "Button",
-        "data": {
-         "version": 2,
-         "onImage": "btn_load.png",
-         "offImage": "btn_load.png",
-         "buttonId": 1,
-         "numButtonsInGroup": 1,
-         "handleName": "Data",
-         "gestureBehaviour": "Instant"
-        }
-       },
-       "handle remapping": {
-        "version": 1,
-        "map": [
-         {
-          "key": "Data",
-          "value": "Parameter 25"
-         }
-        ]
-       },
-       "bounds": {
-        "version": 1,
-        "acceptsHWFocus": "No",
-        "showWhenDataModelInvalid": "Show",
-        "whenVisible": "Always",
-        "boundsType": "Absolute",
-        "bounds": "978 322 276 76"
+        "bounds": "680 144 560 38"
        }
       },
       {
@@ -6085,7 +6030,7 @@
          "onImage": "slot_on.png",
          "offImage": "slot_off.png",
          "buttonId": 0,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6105,7 +6050,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "668 414 288 88"
+        "bounds": "668 194 288 92"
        }
       },
       {
@@ -6147,7 +6092,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "682 443 266 40"
+        "bounds": "682 225 266 40"
        }
       },
       {
@@ -6161,7 +6106,7 @@
          "onImage": "hit_area.png",
          "offImage": "hit_area.png",
          "buttonId": 0,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6181,7 +6126,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "668 414 288 88"
+        "bounds": "668 194 288 92"
        }
       },
       {
@@ -6195,7 +6140,7 @@
          "onImage": "slot_on.png",
          "offImage": "slot_off.png",
          "buttonId": 1,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6215,7 +6160,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "966 414 288 88"
+        "bounds": "966 194 288 92"
        }
       },
       {
@@ -6257,7 +6202,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "980 443 266 40"
+        "bounds": "980 225 266 40"
        }
       },
       {
@@ -6271,7 +6216,7 @@
          "onImage": "hit_area.png",
          "offImage": "hit_area.png",
          "buttonId": 1,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6291,7 +6236,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "966 414 288 88"
+        "bounds": "966 194 288 92"
        }
       },
       {
@@ -6305,7 +6250,7 @@
          "onImage": "slot_on.png",
          "offImage": "slot_off.png",
          "buttonId": 2,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6325,7 +6270,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "668 512 288 88"
+        "bounds": "668 298 288 92"
        }
       },
       {
@@ -6367,7 +6312,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "682 541 266 40"
+        "bounds": "682 329 266 40"
        }
       },
       {
@@ -6381,7 +6326,7 @@
          "onImage": "hit_area.png",
          "offImage": "hit_area.png",
          "buttonId": 2,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6401,7 +6346,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "668 512 288 88"
+        "bounds": "668 298 288 92"
        }
       },
       {
@@ -6415,7 +6360,7 @@
          "onImage": "slot_on.png",
          "offImage": "slot_off.png",
          "buttonId": 3,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6435,7 +6380,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "966 512 288 88"
+        "bounds": "966 298 288 92"
        }
       },
       {
@@ -6477,7 +6422,7 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "980 541 266 40"
+        "bounds": "980 329 266 40"
        }
       },
       {
@@ -6491,7 +6436,7 @@
          "onImage": "hit_area.png",
          "offImage": "hit_area.png",
          "buttonId": 3,
-         "numButtonsInGroup": 4,
+         "numButtonsInGroup": 8,
          "handleName": "Data",
          "gestureBehaviour": "Instant"
         }
@@ -6511,16 +6456,454 @@
         "showWhenDataModelInvalid": "Show",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "966 512 288 88"
+        "bounds": "966 298 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot 4",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "slot_on.png",
+         "offImage": "slot_off.png",
+         "buttonId": 4,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "668 402 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot name 4",
+        "type": "Label",
+        "data": {
+         "version": 1,
+         "textStyle": {
+          "version": 1,
+          "font": {
+           "version": 1,
+           "name": "Titillium Web",
+           "style": "SemiBold",
+           "height": 24.0
+          },
+          "colour": "fff2f4fa",
+          "justification": "left",
+          "case": "Original"
+         },
+         "type": "Value",
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 27"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "682 433 266 40"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot tap 4",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "hit_area.png",
+         "offImage": "hit_area.png",
+         "buttonId": 4,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "668 402 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot 5",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "slot_on.png",
+         "offImage": "slot_off.png",
+         "buttonId": 5,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "966 402 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot name 5",
+        "type": "Label",
+        "data": {
+         "version": 1,
+         "textStyle": {
+          "version": 1,
+          "font": {
+           "version": 1,
+           "name": "Titillium Web",
+           "style": "SemiBold",
+           "height": 24.0
+          },
+          "colour": "fff2f4fa",
+          "justification": "left",
+          "case": "Original"
+         },
+         "type": "Value",
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 28"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "980 433 266 40"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot tap 5",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "hit_area.png",
+         "offImage": "hit_area.png",
+         "buttonId": 5,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "966 402 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot 6",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "slot_on.png",
+         "offImage": "slot_off.png",
+         "buttonId": 6,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "668 506 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot name 6",
+        "type": "Label",
+        "data": {
+         "version": 1,
+         "textStyle": {
+          "version": 1,
+          "font": {
+           "version": 1,
+           "name": "Titillium Web",
+           "style": "SemiBold",
+           "height": 24.0
+          },
+          "colour": "fff2f4fa",
+          "justification": "left",
+          "case": "Original"
+         },
+         "type": "Value",
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 29"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "682 537 266 40"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot tap 6",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "hit_area.png",
+         "offImage": "hit_area.png",
+         "buttonId": 6,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "668 506 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot 7",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "slot_on.png",
+         "offImage": "slot_off.png",
+         "buttonId": 7,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "966 506 288 92"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot name 7",
+        "type": "Label",
+        "data": {
+         "version": 1,
+         "textStyle": {
+          "version": 1,
+          "font": {
+           "version": 1,
+           "name": "Titillium Web",
+           "style": "SemiBold",
+           "height": 24.0
+          },
+          "colour": "fff2f4fa",
+          "justification": "left",
+          "case": "Original"
+         },
+         "type": "Value",
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 42"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "980 537 266 40"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "slot tap 7",
+        "type": "Button",
+        "data": {
+         "version": 2,
+         "onImage": "hit_area.png",
+         "offImage": "hit_area.png",
+         "buttonId": 7,
+         "numButtonsInGroup": 8,
+         "handleName": "Data",
+         "gestureBehaviour": "Instant"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 23"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "No",
+        "showWhenDataModelInvalid": "Show",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "966 506 288 92"
        }
       }
      ]
     },
     "qlinkBoundsData": [
      "13 35 298 579",
-     "333 35 298 428",
-     "653 186 298 127",
-     "973 186 298 127"
+     "333 35 298 428"
     ]
    }
   ]

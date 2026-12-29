@@ -120,10 +120,11 @@ class DmuMaster : public mpc::Plugin
 public:
     enum { kOut, kStyle, kPlatform, kAmount, kLow, kDensity, kWarmth, kAir, kWidth, kLoud, kMeasure, kCompare, kMatch,
            kStatus, kInt, kShort, kTP, kGR, kSource, kReset, kGoal, kTrack, kVocal,
-           kSlot, kSave, kLoad, kAuto, kPos, kChar, kName, kMsg, kQuick, kList, kOpen = kList + PresetBank::N, kBarLufs, kBarPeak, kBarShort, kBarLimit, kOpen2, kNum };   // kOpen / kOpen2: the Platform / Style pick-list is on the screen
+           kSlot, kSave, kLoad, kDelete, kP5, kP6, kP7, kMsg, kQuick, kP1, kP2, kP3, kP4, kOpen, kBarLufs, kBarPeak, kBarShort, kBarLimit, kOpen2, kP8, kNum };   // kOpen / kOpen2: the Platform / Style pick-list is on the screen
     // What a user preset holds. Append only.
     static constexpr int NV = 12, kPre[NV] = {kPlatform, kStyle, kTrack, kAmount, kLow, kDensity, kWarmth, kAir, kWidth, kLoud, kVocal, kMatch};
-    enum { mNone, mSaved, mNoFile, mReplace, mEmpty, mLoaded, mFull, mReset };
+    static constexpr int kSlotP[PresetBank::N] = {kP1, kP2, kP3, kP4, kP5, kP6, kP7, kP8};   // the slot names on the screen
+    enum { mNone, mSaved, mNoFile, mReplace, mEmpty, mLoaded, mFull, mReset, mAskDel, mDeleted };
     // Knobs every Platform + Style pair remembers for itself.
     static constexpr int NK = 7, NP = 6, kMem[NK] = {kAmount, kLow, kDensity, kWarmth, kAir, kWidth, kLoud};
     // Factory knob positions of a Platform + Style pair (order of kMem). The knobs show the real values the sound uses.
@@ -141,7 +142,7 @@ public:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i; i.name = "DMU Streaming Master"; i.vendor = "Digital Music Ukraine";
-        i.uniqueId = MPC_FOURCC('D', 'm', 'u', 'M'); i.version = 110; i.isInstrument = false;
+        i.uniqueId = MPC_FOURCC('D', 'm', 'u', 'M'); i.version = 120; i.isInstrument = false;
         i.numInputs = 2; i.numOutputs = 2; i.latencySamples = DL; i.tailSamples = DL; return i;
     }
     DmuMaster() : mpc::Plugin(makeInfo())
@@ -172,28 +173,26 @@ public:
         ro(floatParam("goal", "Target", -24, 0, -14, "", 1));
         addParam(choiceParam("track", "Track", {"Vocal", "Instrum."}, 0));
         addParam(floatParam("vocal", "Vocal", -6, 6, 0, "", 1));
-        std::vector<std::string> sl, po, ch; for (int i = 1; i <= PresetBank::N; ++i) sl.push_back(std::to_string(i)); for (int i = 1; i <= PresetBank::LEN; ++i) po.push_back(std::to_string(i));
-        for (const char* c = kChars; *c; ++c) ch.push_back(*c == ' ' ? std::string("space") : std::string(1, *c));
-        addParam(choiceParam("slot", "Slot", sl, 0)); addParam(boolParam("psave", "Save", false)); addParam(boolParam("pload", "Load", false)); addParam(boolParam("pauto", "Auto Name", false));
-        addParam(choiceParam("npos", "Position", po, 0)); addParam(choiceParam("nchar", "Letter", ch, 0));
-        ro(floatParam("pname", "Name", 0, 1, 0, "", 2)); ro(floatParam("pmsg", "Message", 0, 1, 0, "", 2)); addParam(boolParam("pquick", "Save Preset", false));
-        for (int i = 0; i < PresetBank::N; ++i) { Param q = floatParam("pl", "Preset", 0, 1, 0, "", 2); q.id += std::to_string(i + 1); q.name += " " + std::to_string(i + 1); ro(q); }
+        std::vector<std::string> sl; for (int i = 1; i <= PresetBank::N; ++i) sl.push_back(std::to_string(i));
+        auto nameP = [&ro](int i) { Param q = floatParam("pl", "Preset", 0, 1, 0, "", 2); q.id += std::to_string(i); q.name += " " + std::to_string(i); ro(q); };
+        addParam(choiceParam("slot", "Slot", sl, 0)); addParam(boolParam("psave", "Save", false)); addParam(boolParam("pload", "Load", false)); addParam(boolParam("pdel", "Delete", false));
+        for (int i : {5, 6, 7}) nameP(i);
+        ro(floatParam("pmsg", "Message", 0, 1, 0, "", 2)); addParam(boolParam("pquick", "Save Preset", false));
+        for (int i : {1, 2, 3, 4}) nameP(i);
         addParam(boolParam("openp", "Platform List", false));
-        ro(floatParam("blufs", "Bar LUFS", 0, 1, 0, "", 2)); ro(floatParam("bpeak", "Bar Peak", 0, 1, 0, "", 2)); ro(floatParam("bshort", "Bar Short", 0, 1, 0, "", 2)); ro(floatParam("blimit", "Bar Limiting", 0, 1, 0, "", 2)); addParam(boolParam("opens", "Style List", false));
+        ro(floatParam("blufs", "Bar LUFS", 0, 1, 0, "", 2)); ro(floatParam("bpeak", "Bar Peak", 0, 1, 0, "", 2)); ro(floatParam("bshort", "Bar Short", 0, 1, 0, "", 2)); ro(floatParam("blimit", "Bar Limiting", 0, 1, 0, "", 2)); addParam(boolParam("opens", "Style List", false)); nameP(8);
         for (auto& a : st_) a.store(0.0f);
         for (int q = 0; q < NKEY; ++q) for (int k = 0; k < NK; ++k) mem_[q][k].store(factory(q, k));
-        autoName(); showName();
     }
     bool formatValue(int i, float v, std::string& o) override
     {
         char b[48];
-        if (i == kName) { std::lock_guard<std::mutex> g(bank_.m); o = shown_; return true; }
         if (i == kMsg)
         {
-            const int c = msg_.load(), n = msgSlot_.load() + 1; static const char* const t[] = {"", "Saved to slot %d", "Cannot write to this drive", "Slot %d taken: SAVE again", "Slot %d is empty", "Loaded slot %d", "All 4 slots are full", "All knobs are reset"};
+            const int c = msg_.load(), n = msgSlot_.load() + 1; static const char* const t[] = {"", "Saved to slot %d", "Cannot write to this drive", "Replace %d? SAVE again", "Slot %d is empty", "Loaded slot %d", "All 8 slots are full", "All knobs are reset", "Delete %d? Tap again", "Slot %d deleted"};
             if (c == mNone || c == mNoFile || c == mFull || c == mReset) o = t[c]; else { std::snprintf(b, sizeof b, t[c], n); o = b; } return true;
         }
-        if (i >= kList && i < kOpen) { std::lock_guard<std::mutex> g(bank_.m); const Slot& q = bank_.s[i - kList]; o = std::to_string(i - kList + 1) + "   " + (q.used ? q.name : "empty"); return true; }
+        for (int k = 0; k < PresetBank::N; ++k) if (i == kSlotP[k]) { std::lock_guard<std::mutex> g(bank_.m); const Slot& q = bank_.s[k]; o = std::to_string(k + 1) + "   " + (q.used ? q.name : "empty"); return true; }
         if (i == kInt || i == kShort || i == kTP || i == kSource) { if (v <= -39.5f) { o = "--"; return true; } std::snprintf(b, sizeof b, "%.1f", v); o = b; return true; }
         if (i == kAmount || i == kDensity || i == kWarmth || i == kWidth) { std::snprintf(b, sizeof b, "%d%%", (int)std::lround(v)); o = b; return true; }
         if (i == kOut || i == kLow || i == kAir || i == kLoud || i == kGR || i == kVocal) { std::snprintf(b, sizeof b, "%.1f dB", std::fabs(v) < 0.05f ? 0.0f : v); o = b; return true; }
@@ -211,15 +210,12 @@ public:
     {
         auto w = [&o](float f) { uint8_t b[4]; std::memcpy(b, &f, 4); o.insert(o.end(), b, b + 4); };
         o.push_back(3); o.push_back((uint8_t)NP); o.push_back((uint8_t)kNumStyles); o.push_back((uint8_t)NK); for (auto& a : st_) w(a.load()); for (auto& q : mem_) for (auto& a : q) w(a.load());
-        std::lock_guard<std::mutex> g(bank_.m); o.push_back(edited_); o.insert(o.end(), name_, name_ + PresetBank::LEN);   // the name being edited
     }
     void loadExtraState(const uint8_t* d, size_t n) override
     {
         key_ = -1; resync_ = true;                                      // take the loaded knobs as they are
         if (n < 4 + 4 * (size_t)NS || d[0] != 3 || d[3] != NK) return;
         const int np = d[1], ns = d[2]; const uint8_t* q = d + 4; auto rd = [&q](int i) { float f; std::memcpy(&f, q + 4 * i, 4); return f; };
-        if (const size_t at = 4 + 4 * ((size_t)NS + (size_t)np * ns * 2 * NK); n >= at + 1 + PresetBank::LEN)
-        { std::lock_guard<std::mutex> g(bank_.m); heldEdit_ = d[at] == 1; for (int i = 0; i < PresetBank::LEN; ++i) { const char c = (char)d[at + 1 + i]; held_[i] = c && std::strchr(kChars, c) ? c : ' '; } held_[PresetBank::LEN] = 1; }
         // A preset must not replace the measurement of the song that is already loaded.
         if (st_[0].load() < 0.5f)
         {
@@ -453,76 +449,52 @@ private:
     void redraw(int p) { const float v = get(p); tell(p, v > 0.5f ? 0.0f : 1.0f); tell(p, v); }   // the text is read again, the value stays
     void tell(int p, float v) { set(p, v); notifyHostParameterChanged(p); }
     void say(int m, int slot) { msgT_ = (int)(sr_ * 5.0); msg_ = m; msgSlot_ = slot; bump(kMsg); }
-    static int charIndex(char c) { const char* q = c ? std::strchr(kChars, c) : nullptr; return q ? (int)(q - kChars) : 0; }
-    void showName()   // the cursor is shown in brackets; the caller holds the lock
-    {
-        int n = PresetBank::LEN; while (n > 0 && name_[n - 1] == ' ') --n; n = std::max(n, pos_ + 1); int o = 0;
-        for (int i = 0; i < n; ++i) { if (i == pos_) shown_[o++] = '['; shown_[o++] = i == pos_ && name_[i] == ' ' ? '_' : name_[i]; if (i == pos_) shown_[o++] = ']'; }
-        shown_[o] = 0;
-    }
-    void autoName()   // "Dark Trap Spotify", with a number if that is taken; the caller holds the lock
+    std::string autoName(int slot) const   // "Dark Trap Spotify", with a number if another slot has that name; the caller holds the lock
     {
         const char* st = kStyles[mpc::clamp(getInt(kStyle), 0, kNumStyles - 1)].name; const char* pl = kTargets[mpc::clamp(getInt(kPlatform), 0, NP - 1)].name;
-        for (int k = 1; k <= PresetBank::N + 1; ++k)
+        for (int k = 1;; ++k)
         {
-            char b[64], tail[16] = ""; if (k > 1) std::snprintf(tail, sizeof tail, " %d", k);
-            const int room = PresetBank::LEN - (int)std::strlen(tail);
-            std::snprintf(b, sizeof b, "%s %s", st, pl); b[room] = 0; std::strcat(b, tail);
-            bool taken = false; for (auto& q : bank_.s) taken = taken || (q.used && std::strcmp(q.name, b) == 0);
-            if (!taken) { const int n = (int)std::strlen(b); for (int i = 0; i < PresetBank::LEN; ++i) name_[i] = i < n ? b[i] : ' '; break; }
+            const std::string tail = k > 1 ? " " + std::to_string(k) : ""; std::string b = std::string(st) + " " + pl; b.resize(std::min(b.size(), PresetBank::LEN - tail.size())); b += tail;
+            bool taken = false; for (int i = 0; i < PresetBank::N; ++i) taken = taken || (i != slot && bank_.s[i].used && b == bank_.s[i].name);
+            if (!taken) return b;
         }
     }
     void presets(int n)   // once per block, before the knobs are read
     {
         std::unique_lock<std::mutex> g(bank_.m, std::try_to_lock); if (!g.owns_lock()) return;          // busy: the next block does it
-        const int slot = mpc::clamp(getInt(kSlot), 0, PresetBank::N - 1); bool nameNew = false, posNew = false, again = false; int m = -1, sel = -1;
-        if (resync_) { resync_ = false; btn_[0] = getBool(kReset); btn_[1] = getBool(kSave); btn_[2] = getBool(kLoad); btn_[3] = getBool(kAuto); btn_[4] = getBool(kQuick); pos_ = getInt(kPos); chr_ = getInt(kChar); last_ = -1; edited_ = false; again = true;
-            if (held_[PresetBank::LEN]) { std::memcpy(name_, held_, PresetBank::LEN); held_[PresetBank::LEN] = 0; edited_ = heldEdit_; last_ = getInt(kPlatform) * kNumStyles + getInt(kStyle); bank_.fresh = false; listNew_ = nameNew = true; } }
+        const int slot = mpc::clamp(getInt(kSlot), 0, PresetBank::N - 1), combo = getInt(kPlatform) * kNumStyles + getInt(kStyle); bool again = false; int m = -1, sel = -1;
+        if (resync_) { resync_ = false; btn_[0] = getBool(kReset); btn_[1] = getBool(kSave); btn_[2] = getBool(kLoad); btn_[3] = getBool(kDelete); btn_[4] = getBool(kQuick); last_ = -1; again = true; }
         // Our own pick-lists (the MPC's native menu opens empty for plugins): close after a choice.
         const int op = getInt(kOpen) + 2 * getInt(kOpen2); if (again) shutT_ = (int)sr_; else if (shutT_ > 0) shutT_ = shutT_ > n ? shutT_ - n : -1;   // a list left open in a project closes a second after loading
-        const bool shut = op > 0 && (shutT_ < 0 || (open_ == op && last_ >= 0 && last_ != getInt(kPlatform) * kNumStyles + getInt(kStyle))); open_ = op;
+        const bool shut = op > 0 && (shutT_ < 0 || (open_ == op && last_ >= 0 && last_ != combo)); open_ = op; last_ = combo;
         if (again && ask_ >= 0) { ask_ = -1; msg_ = mNone; redraw(kMsg); }
-        if (ask_ >= 0 && (ask_ != slot || (askT_ -= n) < 0)) { ask_ = -1; m = mNone; }
-        const int combo = getInt(kPlatform) * kNumStyles + getInt(kStyle);
-        if (pressed(3, kAuto)) { edited_ = false; last_ = -1; }
-        if (bank_.fresh.exchange(false)) { listNew_ = true; if (!edited_) last_ = -1; }
-        if (combo != last_ && !edited_) { autoName(); nameNew = posNew = true; }
-        last_ = combo;
-        if (getInt(kPos) != pos_) { pos_ = mpc::clamp(getInt(kPos), 0, PresetBank::LEN - 1); nameNew = posNew = true; }
-        else if (getInt(kChar) != chr_ && !posNew) { chr_ = mpc::clamp(getInt(kChar), 0, (int)std::strlen(kChars) - 1); name_[pos_] = kChars[chr_]; edited_ = nameNew = true; }
-        // SAVE writes to the chosen slot, SAVE PRESET on the first page to the first free one.
-        int to = pressed(1, kSave) ? slot : -1; const bool quick = pressed(4, kQuick);
-        if (quick) { to = -1; for (int i = PresetBank::N - 1; i >= 0; --i) if (!bank_.s[i].used) to = i; if (to < 0) m = mFull; }
+        if (ask_ >= 0 && (ask_ % 16 != slot || (askT_ -= n) < 0)) { ask_ = -1; m = mNone; }
+        if (bank_.fresh.exchange(false)) listNew_ = true;
+        auto sure = [&](int what) { if (ask_ == slot + what) { ask_ = -1; return true; } ask_ = slot + what; askT_ = (int)(sr_ * 6.0); return false; };   // the second tap does it
+        // SAVE writes to the chosen slot, SAVE PRESET on the first page to the first free one. Names come from Style and Platform.
+        int to = -1; const bool save = pressed(1, kSave), quick = pressed(4, kQuick);
+        if (quick) { for (int i = PresetBank::N - 1; i >= 0; --i) if (!bank_.s[i].used) to = i; if (to < 0) m = mFull; else sel = to; }
+        else if (save) { if (!bank_.s[slot].used || sure(0)) to = slot; else m = mReplace; }
         if (to >= 0)
         {
-            const int slot = to; Slot& q = bank_.s[slot];
-            if (q.used && ask_ != slot) { ask_ = slot; askT_ = (int)(sr_ * 6.0); m = mReplace; }
-            else
-            {
-                ask_ = -1; int e = PresetBank::LEN; while (e > 0 && name_[e - 1] == ' ') --e;
-                std::memset(q.name, 0, sizeof q.name);
-                if (e) std::memcpy(q.name, name_, (size_t)e); else std::snprintf(q.name, sizeof q.name, "Preset %d", (slot + 1) % 100);
-                q.used = true; for (int k = 0; k < NV; ++k) q.v[k] = get(kPre[k]);
-                listNew_ = true; saved_ = slot; if (bank_.file.empty()) m = mNoFile; else bank_.write = slot;
-                if (quick) { sel = slot; if (!edited_) last_ = -1; }
-            }
+            Slot& q = bank_.s[to]; const std::string nm = autoName(to); q = Slot(); std::memcpy(q.name, nm.data(), nm.size()); q.used = true;
+            for (int k = 0; k < NV; ++k) q.v[k] = get(kPre[k]);
+            listNew_ = true; saved_ = to; doneMsg_ = mSaved; if (bank_.file.empty()) m = mNoFile; else bank_.write = to;
         }
-        if (const int res = bank_.result.exchange(0)) m = res == 1 ? mSaved : mNoFile;
-        Slot use; bool ld = false;
-        if (pressed(2, kLoad))
+        if (pressed(3, kDelete))
         {
-            use = bank_.s[slot]; ld = use.used; m = ld ? mLoaded : mEmpty;
-            if (ld) { edited_ = nameNew = posNew = true; for (int i = 0, e = (int)std::strlen(use.name); i < PresetBank::LEN; ++i) name_[i] = i < e ? use.name[i] : ' '; }
+            if (!bank_.s[slot].used) m = mEmpty; else if (!sure(16)) m = mAskDel;
+            else { bank_.s[slot] = Slot(); listNew_ = true; saved_ = slot; doneMsg_ = mDeleted; if (bank_.file.empty()) m = mDeleted; else bank_.write = slot; }
         }
-        if (nameNew) showName();
-        const int want = charIndex(name_[pos_]); const bool list = listNew_; listNew_ = false; g.unlock();
-        if (posNew) { if (want != getInt(kChar)) tell(kChar, (float)want); chr_ = want; }
+        if (const int res = bank_.result.exchange(0)) m = res == 1 ? doneMsg_ : mNoFile;
+        Slot use; bool ld = false;
+        if (pressed(2, kLoad)) { use = bank_.s[slot]; ld = use.used; m = ld ? mLoaded : mEmpty; }
+        const bool list = listNew_; listNew_ = false; g.unlock();
         if (shutT_ < 0) shutT_ = 0;
         if (shut) { if (op & 1) tell(kOpen, 0.0f); if (op & 2) tell(kOpen2, 0.0f); open_ = 0; }
         if (sel >= 0 && sel != getInt(kSlot)) tell(kSlot, (float)sel);
-        if (nameNew) { if (again) redraw(kName); else bump(kName); }
-        if (list) for (int i = 0; i < PresetBank::N; ++i) { if (again) redraw(kList + i); else bump(kList + i); }
-        if (m >= 0) say(m, m == mSaved ? saved_ : slot);
+        if (list) for (int p : kSlotP) { if (again) redraw(p); else bump(p); }
+        if (m >= 0) say(m, m == mSaved || m == mDeleted ? saved_ : slot);
         else if (msg_ != mNone && ask_ < 0 && (msgT_ -= n) < 0) say(mNone, 0);   // a message goes away after 5 s
         if (ld)
         {
@@ -530,9 +502,8 @@ private:
             key_ = -1; last_ = getInt(kPlatform) * kNumStyles + getInt(kStyle);   // the loaded knobs become this combination's own
         }
     }
-    static constexpr const char* kChars = " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-+/&.'";
-    PresetBank bank_; char name_[PresetBank::LEN + 1] = {}, shown_[PresetBank::LEN + 4] = {}; int open_ = 0, pos_ = 0, chr_ = 0, last_ = -1, ask_ = -1, askT_ = 0, msgT_ = 0, shutT_ = 0, saved_ = 0;
-    char held_[PresetBank::LEN + 1] = {}; bool heldEdit_ = false; bool btn_[5] = {}, edited_ = false, listNew_ = true; std::atomic<bool> resync_{true}; std::atomic<int> msg_{0}, msgSlot_{0};
+    PresetBank bank_; int open_ = 0, last_ = -1, ask_ = -1, askT_ = 0, msgT_ = 0, shutT_ = 0, saved_ = 0, doneMsg_ = mSaved;   // ask_: slot, +16 for a delete
+    bool btn_[5] = {}, listNew_ = true; std::atomic<bool> resync_{true}; std::atomic<int> msg_{0}, msgSlot_{0};
     void updateTargets()   // once per block
     {
         recall();

@@ -9,7 +9,7 @@ One-screen mastering effect for standalone Akai MPC, by **Digital Music Ukraine*
 ## Install
 
 1. You need **MPC OS 3.10.1 or later**. In Preferences > Enhancements switch on **Enable Enhancements** and **External Plugin Support**.
-2. Download [DMU-Streaming-Master-0.1.1-mpc.zip](https://github.com/vladimirkorbut-creator/dmu-streaming-master/raw/main/download/DMU-Streaming-Master-0.1.1-mpc.zip) and copy the folder `Digital Music Ukraine - VST - DMU Streaming Master` into `VST2 Plugins` on the drive your MPC uses.
+2. Download [DMU-Streaming-Master-0.1.2-mpc.zip](https://github.com/vladimirkorbut-creator/dmu-streaming-master/raw/main/download/DMU-Streaming-Master-0.1.2-mpc.zip) and copy the folder `Digital Music Ukraine - VST - DMU Streaming Master` into `VST2 Plugins` on the drive your MPC uses.
 3. Restart the MPC.
 
 ## Quick start
@@ -54,7 +54,9 @@ Every combination of platform, style and track type remembers your changes.
 
 ## Presets
 
-**SAVE PRESET** on the page MASTER stores your settings in the first free slot. On the page PRESETS pick one of the 4 slots, set the name with **Position** and **Letter**, then SAVE or LOAD. SAVE on a taken slot asks for a second tap. The slots are shared by all projects and live in `.DMU Streaming Master presets.bin` in `VST2 Plugins`.
+**SAVE PRESET** on the page MASTER stores your settings in the first free slot, named after the style and platform. On the page PRESETS tap one of the 8 slots, then **LOAD**, **SAVE** (tap twice to replace) or **DELETE** (tap twice). The slots are shared by all projects and live in `.DMU Streaming Master presets.bin` in `VST2 Plugins`.
+
+For a preset with your own name use the MPC's disk icon at the top of the screen. To open it, tap the folder icon and **double-tap the file**: only then does the MPC enable its LOAD button.
 
 ## Meters
 
@@ -73,6 +75,7 @@ Put this folder into `plugins/` of Akai's MPC Plugin SDK and run `python3 tools/
 
 ## Changes
 
+- **0.1.2** (2026-12-29): simpler presets: 8 slots, DELETE, automatic names. Messages disappear by themselves.
 - **0.1.1** (2026-12-29): first public release.
 
 ## Digital Music Ukraine

@@ -1,9 +1,9 @@
-// User presets: 4 named slots in one file next to the plugin folder, so they work in every project and survive updates.
+// User presets: 8 named slots in one file next to the plugin folder, so they work in every project and survive updates.
 // The audio thread never waits: it takes the lock only if it is free, and a background thread does all the file work.
 struct Slot { bool used = false; char name[21] = {}; float v[24] = {}; };
 struct PresetBank
 {
-    static constexpr int N = 4, LEN = 20, MAXV = 24;
+    static constexpr int N = 8, LEN = 20, MAXV = 24;
     std::mutex m; Slot s[N]; int nv = 0;                                 // guarded by m
     std::string file;                                                    // empty: keep the presets in memory only
     std::atomic<int> write{-1}, result{0}; std::atomic<bool> fresh{false}, quit{false}; std::thread th; long long stamp = -1;
