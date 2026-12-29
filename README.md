@@ -9,7 +9,7 @@ One-screen mastering effect for standalone Akai MPC, by **Digital Music Ukraine*
 ## Install
 
 1. You need **MPC OS 3.10.1 or later**. In Preferences > Enhancements switch on **Enable Enhancements** and **External Plugin Support**.
-2. Download the zip from [Releases](https://github.com/vladimirkorbut-creator/dmu-streaming-master/releases) and copy the folder `Digital Music Ukraine - VST - DMU Streaming Master` into `VST2 Plugins` on the drive your MPC uses.
+2. Download [DMU-Streaming-Master-0.1.1-mpc.zip](https://github.com/vladimirkorbut-creator/dmu-streaming-master/raw/main/download/DMU-Streaming-Master-0.1.1-mpc.zip) and copy the folder `Digital Music Ukraine - VST - DMU Streaming Master` into `VST2 Plugins` on the drive your MPC uses.
 3. Restart the MPC.
 
 ## Quick start
