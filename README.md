@@ -1,6 +1,6 @@
 # DMU Streaming Master
 
-![Styles](docs/screenshots/style-list.png)
+![DMU Streaming Master](docs/screenshots/cover.png)
 
 One-screen mastering effect for standalone Akai MPC, by **Digital Music Ukraine**. Pick a platform and a style, measure the loudest part of the track once, and get a streaming-ready master: right loudness, controlled peaks, tone matched to the style.
 
@@ -11,6 +11,16 @@ One-screen mastering effect for standalone Akai MPC, by **Digital Music Ukraine*
 1. You need **MPC OS 3.10.1 or later**. In Preferences > Enhancements switch on **Enable Enhancements** and **External Plugin Support**.
 2. Download [DMU-Streaming-Master-0.1.2-mpc.zip](https://github.com/vladimirkorbut-creator/dmu-streaming-master/raw/main/download/DMU-Streaming-Master-0.1.2-mpc.zip) and copy the folder `Digital Music Ukraine - VST - DMU Streaming Master` into `VST2 Plugins` on the drive your MPC uses.
 3. Restart the MPC.
+
+## Screens
+
+| MASTER | PRESETS |
+|---|---|
+| ![Page MASTER](docs/screenshots/master.png) | ![Page PRESETS](docs/screenshots/presets.png) |
+| **Platform list** | **Style list** |
+| ![Platform list](docs/screenshots/platform-list.png) | ![Style list](docs/screenshots/style-list.png) |
+
+The lists are screenshots from an MPC Live II. MASTER and PRESETS are photos of its screen, cleaned up and with small labels redrawn.
 
 ## Quick start
 
